@@ -124,9 +124,10 @@ nav a.on{background:var(--accent);color:#fff}nav a.on small{color:#fff;opacity:.
 .st.hide,.st.hide *{color:transparent!important;background:transparent!important}
 .st.hide{cursor:pointer;outline:2px dashed #dcd8ea;outline-offset:1px;min-width:3em}
 .st.hide:hover{outline-color:var(--c,var(--accent))}
-.note{background:var(--card);border-radius:16px;padding:12px 18px;margin:0 auto 16px;max-width:760px;text-align:center;font-family:"Klee One",serif;font-weight:600;font-size:1.3rem;box-shadow:0 2px 8px rgba(70,60,120,.08)}
-.rtab{background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:14px;overflow-x:auto;margin-bottom:16px}
-.rtab h3{margin:4px 6px 10px;font-family:"Klee One",serif;font-size:1.3rem}
+.note{background:var(--card);border-radius:16px;padding:12px 18px;margin:0 auto 20px;max-width:760px;text-align:center;font-family:"Klee One",serif;font-weight:600;font-size:1.3rem;box-shadow:0 2px 8px rgba(70,60,120,.08)}
+.rtab{background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:16px 14px;overflow-x:auto;margin:20px 0 16px}
+.rtab h3{margin:4px 6px 12px;font-family:"Klee One",serif;font-size:1.3rem;line-height:1.6}
+.rtab h3 small{display:block;font-family:"Nunito",sans-serif;font-size:.95rem;color:var(--sub);font-weight:600;line-height:1.3}
 table{border-collapse:separate;border-spacing:6px;width:100%}
 th{font-size:.9rem;color:var(--sub);font-weight:700;text-align:center;padding:4px;line-height:1.3}
 td{font-family:"Klee One",serif;font-weight:600;font-size:1.45rem;background:#f7f6fb;border-radius:12px;padding:8px 10px;text-align:center;white-space:nowrap}
@@ -181,7 +182,7 @@ td:first-child{background:var(--accent-soft)}
 .count{text-align:center;color:var(--sub);font-size:.9rem;margin:-4px 0 12px}
 </style>
 <style>
-.song{background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:20px 22px;margin-top:16px;border-top:8px solid var(--g1);--c:var(--g1);--cs:var(--g1s)}
+.song{background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:20px 22px;margin-top:20px;border-top:8px solid var(--g1);--c:var(--g1);--cs:var(--g1s)}
 .song h3{margin:0;font-family:"Klee One",serif;font-size:1.4rem;color:var(--g1);display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
 .song h3 small{font-family:"Nunito",sans-serif;font-size:.9rem;color:var(--sub);font-weight:600}
 .song ol{list-style:none;margin:14px 0 4px;padding:0;display:grid;gap:4px}
@@ -189,7 +190,7 @@ td:first-child{background:var(--accent-soft)}
 .song li::before{content:"♪ ";color:#e3a5b6}
 .song li.now{background:var(--g1s)}
 .sp{display:grid;gap:16px}
-.kana{background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:16px;margin-top:16px;overflow-x:auto}
+.kana{background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:16px;margin-top:20px;overflow-x:auto}
 .kana h3{margin:2px 6px 4px;font-family:"Klee One",serif;font-size:1.35rem}
 .kana p{margin:0 6px 10px;color:var(--sub);font-size:.95rem}
 .kana table{border-spacing:4px;max-width:640px;margin:0 auto}
@@ -262,7 +263,7 @@ const PAGES=[
   {t:"3グループ",c:3,rows:[["します","して"],["きます","きて"]]}],
   song:["{いちり}って","{みびに}んで","{き}いて","{ぎ}いで","はな{し}ます　はな{して}","{い}きます　{い}って"]},
  sets:"te",sp:true},
-{id:"adj-te",jp:"てけい（A・N）",en:"te-form adj・noun",sub:"い・なＡ、Ｎのて形",
+{id:"adj-te",jp:"てけい（A・N）",en:"te-form adj・noun",sub:"い・なＡ、Ｎのて形 · te-form of adjectives and nouns",
  rule:{cols:[
   {t:"いＡ",s:"い ⇒ くて",c:1,rows:[["おおき{い}","おおき{くて}"],["ふる{い}","ふる{くて}"],["あつ{い}","あつ{くて}"],["やす{い}","やす{くて}"],["あたたか{い}","あたたか{くて}"],{h:"★"},["★いい","{よくて}"]]},
   {t:"なＡ",s:"な ⇒ で",c:2,rows:[["きれい（{な}）","きれい{で}"],["げんき（{な}）","げんき{で}"],["しんせつ（{な}）","しんせつ{で}"]]},
@@ -294,8 +295,8 @@ const PAGES=[
   ["たべます","たべる","たべない","たべた","たべなかった"],["おしえます","おしえる","おしえない","おしえた","おしえなかった"],["みます","みる","みない","みた","みなかった"],
   ["します","する","しない","した","しなかった"],["[来|き]ます","くる","こない","きた","こなかった"]]}]},
  sets:"plain",head:["Ｖます","Ｖる","Ｖない","Ｖた","Ｖなかった"]},
-{id:"adj-plain",jp:"ふつうけい（A・N）",en:"plain form adj・noun",sub:"い・なＡ、Ｎの普通形",
- rule:{tables:[{head:["","現在肯定<br>non-past ＋","現在否定<br>non-past −","過去肯定<br>past ＋","過去否定<br>past −"],rows:[
+{id:"adj-plain",jp:"ふつうけい（A・N）",en:"plain form adj・noun",sub:"い・なＡ、Ｎの普通形 · plain form of adjectives and nouns",
+ rule:{tables:[{head:["","[現在|げんざい][肯定|こうてい]<br>non-past ＋","[現在|げんざい][否定|ひてい]<br>non-past −","[過去|かこ][肯定|こうてい]<br>past ＋","[過去|かこ][否定|ひてい]<br>past −"],rows:[
   ["おおきいです","おおきい","おおき{くない}","おおき{かった}","おおき{くなかった}"],["ふるいです","ふるい","ふる{くない}","ふる{かった}","ふる{くなかった}"],["★いいです","いい","{よくない}","{よかった}","{よくなかった}"],
   ["きれいです","きれい{だ}","きれい{じゃない}","きれい{だった}","きれい{じゃなかった}"],["げんきです","げんき{だ}","げんき{じゃない}","げんき{だった}","げんき{じゃなかった}"],
   ["[日本人|にほんじん]です","[日本人|にほんじん]{だ}","[日本人|にほんじん]{じゃない}","[日本人|にほんじん]{だった}","[日本人|にほんじん]{じゃなかった}"],
@@ -304,9 +305,9 @@ const PAGES=[
  sets:"adjplain",head:["","non-past ＋","non-past −","past ＋","past −"]},
 {id:"casual",jp:"ふつうたい",en:"casual style",sub:"普通体 · casual style",
  rule:{info:true,tables:[
-  {h:"動詞 Verb",head:["丁寧体 polite","普通体 casual","普通体＋？"],rows:[["食べます。","食べる。","食べる？"],["食べません。","食べない。","食べない？"],["食べました。","食べた。","食べた？"],["食べませんでした。","食べなかった。","食べなかった？"]]},
-  {h:"い形容詞 い-adjective",head:["丁寧体 polite","普通体 casual","普通体＋？"],rows:[["おいしいです。","おいしい。","おいしい？"],["おいしくないです。","おいしくない。","おいしくない？"],["おいしかったです。","おいしかった。","おいしかった？"],["おいしくなかったです。","おいしくなかった。","おいしくなかった？"]]},
-  {h:"な形容詞・名詞 な-adjective・Noun",head:["丁寧体 polite","普通体 casual","普通体＋？"],rows:[["静かです。","静か（だ）。","静か？"],["静かじゃありません。","静かじゃない。","静かじゃない？"],["静かでした。","静かだった。","静かだった？"],["静かじゃありませんでした。","静かじゃなかった。","静かじゃなかった？"],["雨です。","雨（だ）。","雨？"],["雨じゃありません。","雨じゃない。","雨じゃない？"],["雨でした。","雨だった。","雨だった？"],["雨じゃありませんでした。","雨じゃなかった。","雨じゃなかった？"]]}]},
+  {h:"[動詞|どうし] Verb",head:["[丁寧体|ていねいたい] polite","[普通体|ふつうたい] casual","[普通体|ふつうたい]＋？"],rows:[["食べます。","食べる。","食べる？"],["食べません。","食べない。","食べない？"],["食べました。","食べた。","食べた？"],["食べませんでした。","食べなかった。","食べなかった？"]]},
+  {h:"い[形容詞|けいようし] い-adjective",head:["[丁寧体|ていねいたい] polite","[普通体|ふつうたい] casual","[普通体|ふつうたい]＋？"],rows:[["おいしいです。","おいしい。","おいしい？"],["おいしくないです。","おいしくない。","おいしくない？"],["おいしかったです。","おいしかった。","おいしかった？"],["おいしくなかったです。","おいしくなかった。","おいしくなかった？"]]},
+  {h:"な[形容詞|けいようし]・[名詞|めいし] な-adjective・Noun",head:["[丁寧体|ていねいたい] polite","[普通体|ふつうたい] casual","[普通体|ふつうたい]＋？"],rows:[["静かです。","静か（だ）。","静か？"],["静かじゃありません。","静かじゃない。","静かじゃない？"],["静かでした。","静かだった。","静かだった？"],["静かじゃありませんでした。","静かじゃなかった。","静かじゃなかった？"],["雨です。","雨（だ）。","雨？"],["雨じゃありません。","雨じゃない。","雨じゃない？"],["雨でした。","雨だった。","雨だった？"],["雨じゃありませんでした。","雨じゃなかった。","雨じゃなかった？"]]}]},
  sets:"casual",names:["動詞 Verb","い形容詞","な形容詞・名詞","よく使う","会話 Conversation","日記 Diary"],head:["丁寧体 polite","普通体 casual"]}
 ];
 
@@ -319,23 +320,23 @@ const R9=(s,a1,a2,a3,h,s2)=>({cols:[
  {t:"3グループ",c:3,rows:[["します",a3[0]],["きます",a3[1]]]}]});
 const H6=x=>["Ｖます",x,"Ｖる","Ｖない","Ｖた","Ｖなかった"];
 const P6=(q,a)=>[q,a+"ます",a+"る",a+"ない",a+"た",a+"なかった"];
-const T6=(x,rows,h)=>({h,head:H6(x),rows:rows.map(r=>P6(...r))});
+const T6=(x,rows,h,en)=>({h,en,head:H6(x),rows:rows.map(r=>P6(...r))});
 PAGES.push(
 {lv:2,id:"kanou",jp:"かのうどうし",en:"potential verbs",sub:"可能動詞 · potential verbs",
  rule:{...R9("i ⇒ e",["い{え}ます","の{れ}ます","およ{げ}ます","か{け}ます","の{め}ます","はな{せ}ます"],["いれ{られ}ます","あつめ{られ}ます","み{られ}ます"],["{できます}","{[来|こ]られます}"],["i → e","ri → re"],"ます ⇒ られます"),
-  tables:[T6("Ｖ可能",[["[書|か]きます","[書|か]け"],["[見|み]ます","[見|み]られ"],["します","でき"],["[来|き]ます","[来|こ]られ"]],"可能動詞の普通形 — 可能動詞は2グループ！")]},
- sets:"kanou",head:H6("Ｖ可能")},
+  tables:[T6("Ｖ[可能|かのう]",[["[書|か]きます","[書|か]け"],["[見|み]ます","[見|み]られ"],["します","でき"],["[来|き]ます","[来|こ]られ"]],"[可能動詞|かのうどうし]の[普通形|ふつうけい]　—　[可能動詞|かのうどうし]は 2グループ！","Plain forms of potential verbs. Potential verbs are group 2!")]},
+ sets:"kanou",head:H6("Ｖ[可能|かのう]")},
 {lv:2,id:"ikou",jp:"いこうけい",en:"volitional form",sub:"意向形 · volitional form",
  rule:R9("i ⇒ ou",["い{おう}","の{ろう}","およ{ごう}","か{こう}","の{もう}","はな{そう}"],["いれ{よう}","あつめ{よう}","み{よう}"],["{しよう}","{こよう}"],["i → ou","ri → rou"],"ます ⇒ よう"),sets:"ikou"},
 {lv:2,id:"kinshi",jp:"きんしけい",en:"prohibitive form",sub:"禁止形 · prohibitive form",
- rule:{note:"辞書形 ＋ な",...R9("i ⇒ u ＋な",["い{うな}","の{るな}","およ{ぐな}","か{くな}","の{むな}","はな{すな}"],["いれ{るな}","あつめ{るな}","み{るな}"],["{するな}","{くるな}"],["i → u","ri → ru"],"ます ⇒ るな")},sets:"kinshi"},
+ rule:{note:"[辞書形|じしょけい] ＋ な　<small style=\"font-family:Nunito,sans-serif;font-size:.95rem;color:var(--sub)\">dictionary form ＋ な</small>",...R9("i ⇒ u ＋な",["い{うな}","の{るな}","およ{ぐな}","か{くな}","の{むな}","はな{すな}"],["いれ{るな}","あつめ{るな}","み{るな}"],["{するな}","{くるな}"],["i → u","ri → ru"],"ます ⇒ るな")},sets:"kinshi"},
 {lv:2,id:"meirei",jp:"めいれいけい",en:"imperative form",sub:"命令形 · imperative form",
  rule:R9("i ⇒ e",["い{え}","の{れ}","およ{げ}","か{け}","の{め}","はな{せ}"],["いれ{ろ}","あつめ{ろ}","み{ろ}"],["{しろ}","{こい}"],["i → e","ri → re"],"ます ⇒ ろ"),sets:"meirei"},
 {lv:2,id:"jouken",jp:"じょうけんけい",en:"conditional form",sub:"動詞の条件形 · conditional form",
  rule:{...R9("i ⇒ eば",["い{えば}","の{れば}","およ{げば}","か{けば}","の{めば}","はな{せば}"],["いれ{れば}","あつめ{れば}","み{れば}"],["{すれば}","{くれば}"],["i → e","ri → re"],"ます ⇒ れば"),
-  tables:[{h:"ない形 ⇒ なければ",head:["Ｖます","Ｖない","Ｖなければ"],rows:[["いれます","いれない","いれ{なければ}"],["みます","みない","み{なければ}"],["します","しない","し{なければ}"],["[来|き]ます","[来|こ]ない","[来|こ]{なければ}"],["いいます","いわない","いわ{なければ}"],["はなします","はなさない","はなさ{なければ}"]]}]},
+  tables:[{h:"[ない形|ないけい] ⇒ なければ",en:"nai-form ⇒ なければ (if … not)",head:["Ｖます","Ｖない","Ｖなければ"],rows:[["いれます","いれない","いれ{なければ}"],["みます","みない","み{なければ}"],["します","しない","し{なければ}"],["[来|き]ます","[来|こ]ない","[来|こ]{なければ}"],["いいます","いわない","いわ{なければ}"],["はなします","はなさない","はなさ{なければ}"]]}]},
  sets:"jouken"},
-{lv:2,id:"adj-jouken",jp:"じょうけんけい（A・N）",en:"conditional adj・noun",sub:"形容詞・名詞の条件形",
+{lv:2,id:"adj-jouken",jp:"じょうけんけい（A・N）",en:"conditional adj・noun",sub:"形容詞・名詞の条件形 · conditional form of adjectives and nouns",
  rule:{cols:[
   {t:"いＡ",c:1,rows:[{h:"い ⇒ ければ"},["やす{い}","やす{ければ}"],["たか{い}","たか{ければ}"],["★いい","{よければ}"],{h:"ない ⇒ なければ"},["やすく{ない}","やすく{なければ}"],["たかく{ない}","たかく{なければ}"],["★よく{ない}","よく{なければ}"]]},
   {t:"なＡ",c:2,rows:[{h:"＋なら"},["ひま（な）","ひま{なら}"],["[有名|ゆうめい]（な）","[有名|ゆうめい]{なら}"],{h:"ない ⇒ なければ"},["ひまじゃ{ない}","ひまじゃ{なければ}"],["[有名|ゆうめい]じゃ{ない}","[有名|ゆうめい]じゃ{なければ}"]]},
@@ -343,12 +344,12 @@ PAGES.push(
  sets:"adjjouken"},
 {lv:2,id:"ukemi",jp:"うけみどうし",en:"passive verbs",sub:"受身動詞 · passive verbs",
  rule:{...R9("i ⇒ a ＋れます",["い{われ}ます","の{られ}ます","およ{がれ}ます","か{かれ}ます","の{まれ}ます","はな{され}ます"],["いれ{られ}ます","あつめ{られ}ます","み{られ}ます"],["{されます}","{こられます}"],["i → wa","ri → ra"],"ます ⇒ られます"),
-  tables:[T6("Ｖ受身",[["[書|か]きます","[書|か]かれ"],["[見|み]ます","[見|み]られ"],["[来|き]ます","[来|こ]られ"]],"受身動詞の普通形 — 受身動詞は2グループ！")]},
- sets:"ukemi",head:H6("Ｖ受身")},
+  tables:[T6("Ｖ[受身|うけみ]",[["[書|か]きます","[書|か]かれ"],["[見|み]ます","[見|み]られ"],["[来|き]ます","[来|こ]られ"]],"[受身動詞|うけみどうし]の[普通形|ふつうけい]　—　[受身動詞|うけみどうし]は 2グループ！","Plain forms of passive verbs. Passive verbs are group 2!")]},
+ sets:"ukemi",head:H6("Ｖ[受身|うけみ]")},
 {lv:2,id:"shieki",jp:"しえきどうし",en:"causative verbs",sub:"使役動詞 · causative verbs",
  rule:{...R9("i ⇒ a ＋せます",["い{わせ}ます","の{らせ}ます","およ{がせ}ます","か{かせ}ます","の{ませ}ます","はな{させ}ます"],["いれ{させ}ます","あつめ{させ}ます","み{させ}ます"],["{させます}","{こさせます}"],["i → wa","ri → ra"],"ます ⇒ させます"),
-  tables:[T6("Ｖ使役",[["[書|か]きます","[書|か]かせ"],["[見|み]ます","[見|み]させ"],["[来|き]ます","[来|こ]させ"]],"使役動詞の普通形 — 使役動詞は2グループ！")]},
- sets:"shieki",head:H6("Ｖ使役")}
+  tables:[T6("Ｖ[使役|しえき]",[["[書|か]きます","[書|か]かせ"],["[見|み]ます","[見|み]させ"],["[来|き]ます","[来|こ]させ"]],"[使役動詞|しえきどうし]の[普通形|ふつうけい]　—　[使役動詞|しえきどうし]は 2グループ！","Plain forms of causative verbs. Causative verbs are group 2!")]},
+ sets:"shieki",head:H6("Ｖ[使役|しえき]")}
 );
 
 /* 五十音表 for 初級2 pages */
@@ -472,7 +473,7 @@ function renderRule(){
     <div class="ex"><span>${md("[食|た]べる　[先生|せんせい]だ")}</span></div></div></div>`;}
   if(r.cols)h+=`<div class="rules">${r.cols.map(c=>`<div class="grp" style="--c:${C[c.c]};--cs:${CS[c.c]}"><h3>${c.t}${c.s?` <small class="st">${md(c.s)}</small>`:""}</h3>${c.rows.map(x=>x.h?`<div><span class="lab st">${md(x.h)}</span></div>`:
      `<div class="ex">${P.id==="groups"?st(md(x[0])):`<span>${md(x[0])}</span>`}${x[1]?`<span class="ar">⇒</span>${st(md(x[1])+(x[2]?` <span class="hint">${md(x[2])}</span>`:""))}`:x[2]?`<span class="hint st">${md(x[2])}</span>`:""}</div>`).join("")}</div>`).join("")}</div>`;
-  if(r.tables)h+=r.tables.map(t=>`<div class="rtab">${t.h?`<h3>${t.h}</h3>`:""}<table><tr>${t.head.map(x=>`<th>${x}</th>`).join("")}</tr>${t.rows.map(row=>`<tr>${row.map((x,i)=>`<td>${i?st(md(x)):md(x)}</td>`).join("")}</tr>`).join("")}</table></div>`).join("");
+  if(r.tables)h+=r.tables.map(t=>`<div class="rtab">${t.h?`<h3>${md(t.h)}${t.en?`<small>${t.en}</small>`:""}</h3>`:""}<table><tr>${t.head.map(x=>`<th>${md(x)}</th>`).join("")}</tr>${t.rows.map(row=>`<tr>${row.map((x,i)=>`<td>${i?st(md(x)):md(x)}</td>`).join("")}</tr>`).join("")}</table></div>`).join("");
   if(r.kana)h+=kanaTable(r.kana);
   if(r.song)h+=`<div class="song"><h3>🎵 1グループのうた <small>「ロンドン橋」のメロディーで · to the tune of “London Bridge”</small><button class="btn" id="play">▶ メロディー Play</button></h3><ol>${r.song.map(x=>`<li>${md(x)}</li>`).join("")}</ol></div>`;
   $("rbody").innerHTML=h;
@@ -497,7 +498,7 @@ function render(){
   const b=$("pbody");
   if(S.t==="group")b.innerHTML=`<div class="grid">${list.map(([w,g,c])=>`<button class="tile gtile g${g[0]}"><span class="q">${c?`<em>（${c}）</em>`:""}${md(w)}</span><span class="a r">${R[g[0]]}${g[1]||""}</span></button>`).join("")}</div>`;
   else if(S.t==="pair")b.innerHTML=`<div class="grid">${list.map(([q,a])=>`<button class="tile${plain(a).length>8?" long":""}"><span class="q">${md(q)}</span><span class="a r">${md(a)}</span></button>`).join("")}</div>`;
-  else b.innerHTML=`<div class="ptab${S.t==="sent"?" sent":""}"><table><tr>${S.head.map(x=>`<th>${x}</th>`).join("")}</tr>${list.map(row=>`<tr>${row.map((x,i)=>i?`<td class="c r shut"><span>${md(x)}</span></td>`:`<td>${md(x)}</td>`).join("")}</tr>`).join("")}</table></div>`;
+  else b.innerHTML=`<div class="ptab${S.t==="sent"?" sent":""}"><table><tr>${S.head.map(x=>`<th>${md(x)}</th>`).join("")}</tr>${list.map(row=>`<tr>${row.map((x,i)=>i?`<td class="c r shut"><span>${md(x)}</span></td>`:`<td>${md(x)}</td>`).join("")}</tr>`).join("")}</table></div>`;
   b.querySelectorAll(".tile").forEach(t=>t.onclick=()=>{t.classList.toggle("open");upd()});
   b.querySelectorAll("td.c").forEach(t=>{t.tabIndex=0;t.onclick=()=>{t.classList.toggle("shut");upd()};t.onkeydown=e=>{if(e.key==="Enter")t.click()}});
   b.classList.toggle("nofuri",!furi);
