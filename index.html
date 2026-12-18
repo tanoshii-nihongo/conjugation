@@ -56,11 +56,18 @@ mark{background:var(--cs,var(--accent-soft));color:var(--c,var(--accent));border
 .lvl-card.l1{--lc:#cf6a84;background:linear-gradient(90deg,#fff 60%,#fdf0f4)}
 .lvl-card.l2{--lc:#4f8ac9;background:linear-gradient(90deg,#fff 60%,#eef5fd)}
 .lvl-card.locked-c{--lc:#c9c5d8;color:#6f6b85;background:#fff}
+.hsec{margin:10px 4px 0;font-family:"Klee One",serif;font-weight:600;font-size:1.15rem;color:var(--ink)}
+.hsec small{font-family:"Nunito",sans-serif;font-size:.8rem;color:var(--sub);margin-left:6px}
+.dtag{font-size:.95rem;background:#f3f1f8;color:#5a566f;border-radius:99px;padding:2px 10px;vertical-align:middle;margin-left:6px}
 .lv-name{font-family:"Klee One",serif;font-weight:600;font-size:1.8rem;line-height:1.3}
 .lv-sub{font-size:1.05rem;margin-top:4px;color:#5a566f}
 .lv-go{float:right;font-size:1.6rem;color:var(--lc);margin-top:6px}
 .backbtn{font-family:inherit;font-size:.95rem;font-weight:700;border:none;background:var(--card);color:var(--accent);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer;box-shadow:0 2px 6px rgba(70,60,120,.08);text-decoration:none;display:inline-flex;align-items:center}
 .topbar{display:flex;justify-content:flex-start;margin-bottom:6px}
+.base{display:flex;justify-content:center;margin:0 auto 14px;background:var(--card);border-radius:999px;padding:4px;width:max-content;max-width:100%;box-shadow:0 2px 8px rgba(70,60,120,.1)}
+.base button{font-family:"Klee One",serif;font-weight:600;font-size:1.05rem;border:0;background:transparent;color:var(--ink);border-radius:999px;padding:6px 20px;min-height:44px;cursor:pointer;display:flex;flex-direction:column;align-items:center;line-height:1.2}
+.base button small{font-family:"Nunito",sans-serif;font-size:.7rem;color:var(--sub);font-weight:600}
+.base button.on{background:var(--accent);color:#fff}.base button.on small{color:#fff;opacity:.85}
 </style>
 <div id="lock" hidden>
   <div class="box">
@@ -72,10 +79,10 @@ mark{background:var(--cs,var(--accent-soft));color:var(--c,var(--accent));border
   </div>
 </div>
 <div class="wrap">
-<div class="topbar" id="topbar" hidden><a class="backbtn" href="#">← Home</a></div>
+<div class="topbar" id="topbar" hidden><a class="backbtn" href="#home" id="homeBtn">← Home</a></div>
 <header>
   <h1>かつようれんしゅう</h1>
-  <p>Conjugation Practice · Minna no Nihongo</p>
+  <p id="subt">Conjugation Practice</p>
   <div class="level" id="badge" hidden></div>
 </header>
 <div class="home" id="home" hidden></div>
@@ -103,6 +110,7 @@ nav a.on{background:var(--accent);color:#fff}nav a.on small{color:#fff;opacity:.
 .ptitle{text-align:center;font-family:"Klee One",serif;font-weight:600;font-size:1.5rem;margin:0 0 12px}
 .ptitle small{display:block;font-family:"Nunito",sans-serif;font-size:.85rem;color:var(--sub);font-weight:600}
 </style>
+
 <nav id="nav"></nav>
 <h2 class="ptitle" id="ptitle"></h2>
 <div class="controls">
@@ -363,6 +371,87 @@ const KN={
  shieki:{from:"i",to:"a",title:"Hiragana chart · Group 1: i ⇒ a",note:"Group 1: change the i sound to the a sound, then add せます.<br>★ い becomes わ, not あ!　（いいます ⇒ いわせます）"}};
 PAGES.forEach(p=>{if(KN[p.id])p.rule={...p.rule,kana:KN[p.id]}});
 
+/* ---------- 辞書形から (げんき style) ---------- */
+let BASE="masu";
+const DICT=()=>BASE==="dict";
+const rd=s=>String(s).replace(/\[(.+?)\|(.+?)\]/g,"$2");
+const IROW="いきしちにひみりぎじびぴ",UROW="うくすつぬふむるぐずぶぷ",EROW="えけせてねへめれげぜでべぺ";
+const SURU_H=["よやく","そうじ","せんたく","べんきょう","けっこん","しょくじ","さんぽ","うんてん","けんがく","しゅうり","れんらく","しょうかい","あんない","せつめい","りゅうがく","ざんぎょう","しゅっちょう","しんぱい","でんわ","けんきゅう","ひなん","れんしゅう","かいもの"];
+const SPP=["見","み","起き","おき","借り","かり","い","おり","浴び","あび","でき","着","足り","たり","信じ","しんじ","感じ","生き","過ぎ","落ち","閉じ","似"];
+/* ます形 markup -> {d: 辞書形 markup, g: 1|2|3, x: ★ (1グループ but ends in いる/える)} */
+function toDict(m){
+  const p=plain(m);
+  if(/します$/.test(p)){const pre=p.slice(0,-3);
+    if(pre===""||/[をに]$/.test(pre)||/[ァ-ヶー]/.test(pre)||(/[一-龯]$/.test(pre)&&pre.length>=2&&pre!=="思い出")||SURU_H.includes(pre))return{d:m.replace(/します$/,"する"),g:3}}
+  if(/来ます$/.test(p))return{d:m.replace(/(\[来\|)き(\])ます$/,"$1く$2る").replace(/来ます$/,"来る"),g:3};
+  if(p==="きます"||/てきます$/.test(p))return{d:m.replace(/きます$/,"くる"),g:3};
+  const st=m.replace(/ます$/,""),last=st.slice(-1);
+  const ps=plain(st),sp=ps==="降り"?rd(st)==="おり":SPP.includes(ps)||/[^ぁ-ん](い)$/.test("x"+ps)&&false;
+  if(last==="]"||EROW.includes(last)||(IROW.includes(last)&&sp))return{d:st+"る",g:2};
+  if(IROW.includes(last)){const d=st.slice(0,-1)+UROW[IROW.indexOf(last)];const r=rd(d);const x=r.endsWith("る")&&(IROW+EROW).includes(r.slice(-2,-1));return{d,g:1,x}}
+  return{d:st+"る",g:2};
+}
+const dq=m=>toDict(m).d;
+
+/* ---------- げんき style rules (辞書形から) ---------- */
+const T1="1グループ（う[動詞|どうし]）",T2="2グループ（る[動詞|どうし]）",T3="3グループ（ふきそく）";
+const D1=["い{う}","の{る}","およ{ぐ}","か{く}","の{む}","はな{す}"],D2=["いれ{る}","あつめ{る}","み{る}"];
+const R9d=(s,a1,a2,a3,h,s2)=>({cols:[
+ {t:T1,s,c:1,rows:D1.map((b,i)=>[b,a1[i],h[i]||""])},
+ {t:T2,s:s2,c:2,rows:[[D2[0],a2[0]],[D2[1],a2[1]],[D2[2],a2[2]]]},
+ {t:T3,c:3,rows:[["する",a3[0]],["くる",a3[1]]]}]});
+const H6d=x=>["Ｖる",x,"〜ない","〜た","〜なかった","〜ます"];
+const P6d=(q,a)=>[q,a+"る",a+"ない",a+"た",a+"なかった",a+"ます"];
+const T6d=(x,rows,h,en)=>({h,en,head:H6d(x),rows:rows.map(r=>P6d(...r))});
+const KD=(to,title,note)=>({from:"u",to,title,note});
+const RD={
+groups:{cols:[
+  {t:T1,s:"〜u",c:1,rows:[["か{う}","","ka{u}"],["ま{つ}","","mats{u}"],["の{む}","","nom{u}"],["あそ{ぶ}","","asob{u}"],["か{く}","","kak{u}"],["はな{す}","","hanas{u}"],{h:"★ 〜iる・〜eる なのに 1グループ"},["★かえ{る}","","kaer{u}"],["★はい{る}","","hair{u}"]]},
+  {t:T2,s:"〜iる・〜eる",c:2,rows:[["た{べる}","","tab{eru}"],["ね{る}","","n{eru}"],["み{る}","","m{iru}"],["お{きる}","","ok{iru}"]]},
+  {t:T3,c:3,rows:[["する"],["くる","","(come)"],{h:"★ N＋する"},["べんきょうする"]]}]},
+te:{cols:[
+  {t:T1,s:"〜u",c:1,rows:[{h:"う・つ・る ⇒ って"},["か{う}","か{って}"],["ま{つ}","ま{って}"],["かえ{る}","かえ{って}"],{h:"む・ぶ・ぬ ⇒ んで"},["の{む}","の{んで}"],["あそ{ぶ}","あそ{んで}"],["し{ぬ}","し{んで}"],{h:"く ⇒ いて　ぐ ⇒ いで"},["き{く}","き{いて}"],["いそ{ぐ}","いそ{いで}"],{h:"す ⇒ して"},["はな{す}","はな{して}"],{h:"※"},["※い{く}","い{って}"]]},
+  {t:T2,s:"る ⇒ て",c:2,rows:[["たべ{る}","たべ{て}"],["おしえ{る}","おしえ{て}"],["み{る}","み{て}"]]},
+  {t:T3,c:3,rows:[["する","{して}"],["くる","{きて}"]]}]},
+nai:{cols:[
+  {t:T1,s:"u ⇒ a ＋ない",c:1,rows:[["か{く}","か{か}ない","ku → ka"],["ま{つ}","ま{た}ない","tsu → ta"],["すわ{る}","すわ{ら}ない","ru → ra"],{h:"★ う ⇒ わ"},["か{う}","か{わ}ない","u → wa"],{h:"★"},["ある","{ない}"]]},
+  {t:T2,s:"る ⇒ ない",c:2,rows:[["たべ{る}","たべ{ない}"],["み{る}","み{ない}"]]},
+  {t:T3,c:3,rows:[["する","{しない}"],["くる","{こない}"]]}],
+  kana:KD("a","Hiragana chart · Group 1: u ⇒ a","Group 1: change the u sound to the a sound, then add ない.<br>★ う becomes わ, not あ!　（かう ⇒ かわない）")},
+jisho:{note:"[辞書形|じしょけい] ⇒ ます[形|けい]　<small style=\"font-family:Nunito,sans-serif;font-size:.95rem;color:var(--sub)\">dictionary form ⇒ ます-form (long form)</small>",cols:[
+  {t:T1,s:"u ⇒ i ＋ます",c:1,rows:[["か{く}","か{き}ます","ku → ki"],["の{む}","の{み}ます","mu → mi"],["はな{す}","はな{し}ます","su → shi"],["か{う}","か{い}ます","u → i"],["の{る}","の{り}ます","ru → ri"]]},
+  {t:T2,s:"る ⇒ ます",c:2,rows:[["たべ{る}","たべ{ます}"],["み{る}","み{ます}"]]},
+  {t:T3,c:3,rows:[["する","{します}"],["くる","{きます}"]]}],
+  kana:KD("i","Hiragana chart · Group 1: u ⇒ i","Group 1: change the u sound to the i sound, then add ます.<br>（かく ⇒ かきます、のむ ⇒ のみます）")},
+ta:{note:"Ｖて（てけい）とおなじ！　て ⇒ た　／　で ⇒ だ",cols:[
+  {t:T1,s:"〜u",c:1,rows:[["かう","か{った}"],["まつ","ま{った}"],["かえる","かえ{った}"],["のむ","の{んだ}"],["あそぶ","あそ{んだ}"],["しぬ","し{んだ}"],["きく","き{いた}"],["いそぐ","いそ{いだ}"],["はなす","はな{した}"],["※いく","い{った}"]]},
+  {t:T2,s:"る ⇒ た",c:2,rows:[["たべる","たべ{た}"],["おしえる","おしえ{た}"],["みる","み{た}"]]},
+  {t:T3,c:3,rows:[["する","{した}"],["くる","{きた}"]]}]},
+plain:{tables:[{h:"[普通形|ふつうけい]（short form）",head:["Ｖる<br>dictionary","Ｖます<br>long form","Ｖない<br>nai","Ｖた<br>ta","Ｖなかった<br>past neg."],rows:[
+  ["かく","かきます","かかない","かいた","かかなかった"],["のむ","のみます","のまない","のんだ","のまなかった"],["ある","あります","★ない","あった","★なかった"],
+  ["たべる","たべます","たべない","たべた","たべなかった"],["おしえる","おしえます","おしえない","おしえた","おしえなかった"],["みる","みます","みない","みた","みなかった"],
+  ["する","します","しない","した","しなかった"],["くる","きます","こない","きた","こなかった"]]}]},
+kanou:{...R9d("u ⇒ e ＋る",["い{え}る","の{れ}る","およ{げ}る","か{け}る","の{め}る","はな{せ}る"],["いれ{られる}","あつめ{られる}","み{られる}"],["{できる}","{こられる}"],["u → e","ru → re"],"る ⇒ られる"),
+  tables:[T6d("Ｖ[可能|かのう]",[["[書|か]く","[書|か]け"],["[見|み]る","[見|み]られ"],["する","でき"],["[来|く]る","[来|こ]られ"]],"[可能動詞|かのうどうし]の[普通形|ふつうけい]　—　[可能動詞|かのうどうし]は 2グループ（る[動詞|どうし]）！","Plain forms of potential verbs. Potential verbs are ru-verbs (group 2)!")],
+  kana:KD("e","Hiragana chart · Group 1: u ⇒ e","Group 1: change the u sound to the e sound, then add る.<br>（かく ⇒ かける、のむ ⇒ のめる）")},
+ikou:{...R9d("u ⇒ o ＋う",["い{おう}","の{ろう}","およ{ごう}","か{こう}","の{もう}","はな{そう}"],["いれ{よう}","あつめ{よう}","み{よう}"],["{しよう}","{こよう}"],["u → ou","ru → rou"],"る ⇒ よう"),
+  kana:KD("o","Hiragana chart · Group 1: u ⇒ o","Group 1: change the u sound to the o sound, then add う.<br>（かく ⇒ かこう、のむ ⇒ のもう）")},
+kinshi:{note:"[辞書形|じしょけい] ＋ な　<small style=\"font-family:Nunito,sans-serif;font-size:.95rem;color:var(--sub)\">dictionary form ＋ な</small>",...R9d("＋な",["いう{な}","のる{な}","およぐ{な}","かく{な}","のむ{な}","はなす{な}"],["いれる{な}","あつめる{な}","みる{な}"],["する{な}","くる{な}"],[],"＋な")},
+meirei:{...R9d("u ⇒ e",["い{え}","の{れ}","およ{げ}","か{け}","の{め}","はな{せ}"],["いれ{ろ}","あつめ{ろ}","み{ろ}"],["{しろ}","{こい}"],["u → e","ru → re"],"る ⇒ ろ"),
+  kana:KD("e","Hiragana chart · Group 1: u ⇒ e","Group 1: change the u sound to the e sound.<br>（かく ⇒ かけ、のむ ⇒ のめ）")},
+jouken:{...R9d("u ⇒ e ＋ば",["い{えば}","の{れば}","およ{げば}","か{けば}","の{めば}","はな{せば}"],["いれ{れば}","あつめ{れば}","み{れば}"],["{すれば}","{くれば}"],["u → e","ru → re"],"る ⇒ れば"),
+  tables:[{h:"[ない形|ないけい] ⇒ なければ",en:"nai-form ⇒ なければ (if … not)",head:["Ｖる","Ｖない","Ｖなければ"],rows:[["いれる","いれない","いれ{なければ}"],["みる","みない","み{なければ}"],["する","しない","し{なければ}"],["くる","こない","こ{なければ}"],["いう","いわない","いわ{なければ}"],["はなす","はなさない","はなさ{なければ}"]]}],
+  kana:KD("e","Hiragana chart · Group 1: u ⇒ e","Group 1: change the u sound to the e sound, then add ば.<br>（かく ⇒ かけば、のむ ⇒ のめば）")},
+ukemi:{...R9d("u ⇒ a ＋れる",["い{われる}","の{られる}","およ{がれる}","か{かれる}","の{まれる}","はな{される}"],["いれ{られる}","あつめ{られる}","み{られる}"],["{される}","{こられる}"],["u → wa","ru → ra"],"る ⇒ られる"),
+  tables:[T6d("Ｖ[受身|うけみ]",[["[書|か]く","[書|か]かれ"],["[見|み]る","[見|み]られ"],["[来|く]る","[来|こ]られ"]],"[受身動詞|うけみどうし]の[普通形|ふつうけい]　—　[受身動詞|うけみどうし]は 2グループ（る[動詞|どうし]）！","Plain forms of passive verbs. Passive verbs are ru-verbs (group 2)!")],
+  kana:KD("a","Hiragana chart · Group 1: u ⇒ a","Group 1: change the u sound to the a sound, then add れる.<br>★ う becomes わ, not あ!　（いう ⇒ いわれる）")},
+shieki:{...R9d("u ⇒ a ＋せる",["い{わせる}","の{らせる}","およ{がせる}","か{かせる}","の{ませる}","はな{させる}"],["いれ{させる}","あつめ{させる}","み{させる}"],["{させる}","{こさせる}"],["u → wa","ru → ra"],"る ⇒ させる"),
+  tables:[T6d("Ｖ[使役|しえき]",[["[書|か]く","[書|か]かせ"],["[見|み]る","[見|み]させ"],["[来|く]る","[来|こ]させ"]],"[使役動詞|しえきどうし]の[普通形|ふつうけい]　—　[使役動詞|しえきどうし]は 2グループ（る[動詞|どうし]）！","Plain forms of causative verbs. Causative verbs are ru-verbs (group 2)!")],
+  kana:KD("a","Hiragana chart · Group 1: u ⇒ a","Group 1: change the u sound to the a sound, then add せる.<br>★ う becomes わ, not あ!　（いう ⇒ いわせる）")}
+};
+PAGES.forEach(p=>{if(RD[p.id])p.ruleD=RD[p.id]});
+PAGES.find(p=>p.id==="groups").keysD="Click a card to show its group · Space / → = next card · ★ = ends in いる/える but group 1 (u-verb)";
+
 /* set builders from data */
 const mk=(k,o={})=>X[k].map((items,i)=>({n:o.names?o.names[i]:`Set ${i+1}`,t:o.t||"pair",items,head:o.head}));
 for(const p of PAGES){
@@ -375,6 +464,28 @@ for(const p of PAGES){
   else if(p.sets==="adjjouken")p.sets=mk("adjjouken",{t:"table",head:["","＋ば ／ なら","〜なければ"]});
   else if(typeof p.sets==="string")p.sets=mk(p.sets);
 }
+
+/* 辞書形 versions of every set */
+const MASU2RU=new Set(["kanou","ukemi","shieki"]);
+for(const p of PAGES){
+  p.setsD=p.sets.map(S0=>{
+    const S1={...S0};
+    if(S0.t==="group")S1.items=S0.items.map(([w,g,c])=>{const t=toDict(w);return[t.d,String(t.g)+(t.x?"★":""),c]});
+    else if(S0.t==="sent"||["adj-te","adj-plain","adj-jouken","casual"].includes(p.id))return S1;
+    else if(S0.t==="pair"){
+      if(p.id==="jisho")S1.items=S0.items.map(([q,a])=>[a,q]);
+      else S1.items=S0.items.map(([q,a])=>[dq(q),MASU2RU.has(p.id)?a.replace(/ます$/,"る"):a]);
+    }else if(S0.t==="table"){
+      const h=S0.head;
+      if(p.id==="plain"){S1.items=S0.items.map(r=>[dq(r[0]),r[0],r[2],r[3],r[4]]);S1.head=["Ｖる","Ｖます","Ｖない","Ｖた","Ｖなかった"]}
+      else if(h.length===6){S1.items=S0.items.map(r=>[dq(r[0]),r[2],r[3],r[4],r[5],r[1]]);S1.head=["Ｖる",h[1],"〜ない","〜た","〜なかった","〜ます"]}
+      else{S1.items=S0.items.map(r=>[dq(r[0]),...r.slice(1)]);S1.head=["Ｖる",...h.slice(1)]}
+    }
+    return S1;
+  });
+}
+const SETS=()=>DICT()?P.setsD:P.sets;
+const RULE=()=>DICT()&&P.ruleD?P.ruleD:P.rule;
 
 /* ---------- nav ---------- */
 let P=null,view="rule";
@@ -393,37 +504,54 @@ $("unlock2").onclick=tryUnlock;$("pw2").addEventListener("keydown",e=>{if(e.key=
 const show=v=>{for(const k of["home","lockedView","levelView"])$(k).hidden=k!==v;$("topbar").hidden=v==="home"};
 const go=()=>{
   if(!level){$("lock").hidden=false;document.body.dataset.lv="0";return}
-  const id=location.hash.slice(1);
-  const lvq=id==="l1"?1:id==="l2"?2:0;
+  const raw=location.hash.slice(1);
+  BASE=/^d-|^l[12]d$/.test(raw)?"dict":"masu";
+  const id=raw.replace(/^d-/,""),pre=DICT()?"d-":"";
+  const lvq={l1:1,l2:2,l1d:1,l2d:2}[id]||0;
   P=PAGES.find(p=>p.id===id)||(lvq?PAGES.find(p=>p.lv===lvq):null);
   if(!P){
-    document.body.dataset.lv="0";$("badge").hidden=true;document.title="かつようれんしゅう";
+    document.body.dataset.lv="0";$("badge").hidden=true;$("subt").textContent="Conjugation Practice";document.title="かつようれんしゅう";
     const n1=PAGES.filter(p=>p.lv===1).length,n2=PAGES.filter(p=>p.lv===2).length,lk=level<2;
-    $("home").innerHTML=`<a class="lvl-card l1" href="#l1" style="text-decoration:none"><span class="lv-go">→</span><div class="lv-name">初級1</div><div class="lv-sub">Minna no Nihongo 1 · ${n1} forms</div></a>
-      <a class="lvl-card l2${lk?" locked-c":""}" href="#l2" style="text-decoration:none"><span class="lv-go">${lk?"🔒":"→"}</span><div class="lv-name">初級2</div><div class="lv-sub">Minna no Nihongo 2 · ${n2} forms${lk?" · password needed":""}</div></a>`;
+    const card=(cls,href,name,sub,lock)=>`<a class="lvl-card ${cls}${lock?" locked-c":""}" href="${href}" style="text-decoration:none"><span class="lv-go">${lock?"🔒":"→"}</span><div class="lv-name">${name}</div><div class="lv-sub">${sub}${lock?" · password needed":""}</div></a>`;
+    $("home").innerHTML=`<p class="hsec">ます形から <small>from ます-form · みんなの日本語</small></p>`
+      +card("l1","#l1","初級1",`Minna no Nihongo 1 · ${n1} forms`,false)
+      +card("l2","#l2","初級2",`Minna no Nihongo 2 · ${n2} forms`,lk)
+      +`<p class="hsec">辞書形から <small>from dictionary form · げんき・とびら など</small></p>`
+      +card("l1","#l1d","初級1 <span class=\"dtag\">辞書形から</span>",`Genki, Tobira, etc. · ${n1} forms`,false)
+      +card("l2","#l2d","初級2 <span class=\"dtag\">辞書形から</span>",`Genki, Tobira, etc. · ${n2} forms`,lk);
     show("home");return;
   }
   document.body.dataset.lv=String(P.lv);
-  $("badge").hidden=false;$("badge").textContent=`初級${P.lv} · Minna no Nihongo ${P.lv}`;
+  $("subt").textContent=DICT()?"Conjugation Practice · Genki, Tobira, etc.":"Conjugation Practice · Minna no Nihongo";
+  $("badge").hidden=false;$("badge").textContent=DICT()?`初級${P.lv} · 辞書形から（げんき・とびら など）`:`初級${P.lv} · ます形から（みんなの日本語）`;
   if(P.lv>level){$("pw2").value="";$("err2").textContent="";document.title="初級2 · かつようれんしゅう";show("lockedView");return}
   show("levelView");
-  $("tSp").hidden=!P.sp;if(P.sp)renderSp();if(view==="sp"&&!P.sp)tab("rule");
+  $("tSp").hidden=!P.sp;if(P.sp)renderSp();$("tSp").textContent=DICT()?"③ ★ 1グループのとくべつ":"③ ★ 2グループのとくべつ";if(view==="sp"&&!P.sp)tab("rule");
   const L=PAGES.filter(p=>p.lv===P.lv);
-  $("nav").innerHTML=L.map((p,i)=>`<a href="#${p.id}" class="${p===P?"on":""}">${"①②③④⑤⑥⑦⑧⑨"[i]} ${p.jp}<small>${p.en}</small></a>`).join("");
-  $("ptitle").innerHTML=`${P.jp}<small>${P.sub}</small>`;
+  $("nav").innerHTML=L.map((p,i)=>`<a href="#${pre}${p.id}" class="${p===P?"on":""}">${"①②③④⑤⑥⑦⑧⑨"[i]} ${DICT()&&p.id==="jisho"?"ますけい":p.jp}<small>${DICT()&&p.id==="jisho"?"masu-form":p.en}</small></a>`).join("");
+  const jd=DICT()&&P.id==="jisho";
+  $("ptitle").innerHTML=jd?`ますけい<small>辞書形 ⇒ ます形 · ます-form (long form)</small>`:`${P.jp}<small>${DICT()?P.sub.replace(/ · L\d+$/,""):P.sub}</small>`;
   document.title=`${P.jp} · かつようれんしゅう`;
   renderRule();
-  $("set").innerHTML=P.sets.map((s,i)=>`<option value="${i}">${s.n}（${s.items.length}）</option>`).join("")+(()=>{const ps=P.sets.filter(s=>s.t===P.sets[0].t);return ps.length>1?`<option value="all">All（${ps.reduce((a,s)=>a+s.items.length,0)}）</option>`:""})();
-  $("pkeys").textContent=P.keys||"Click a card to show the answer · Space / → = next one";
+  $("set").innerHTML=SETS().map((s,i)=>`<option value="${i}">${s.n}（${s.items.length}）</option>`).join("")+(()=>{const ps=SETS().filter(s=>s.t===SETS()[0].t);return ps.length>1?`<option value="all">All（${ps.reduce((a,s)=>a+s.items.length,0)}）</option>`:""})();
+  $("pkeys").textContent=(DICT()&&P.keysD)||P.keys||"Click a card to show the answer · Space / → = next one";
   load();
 };
 const tab=v=>{view=v;$("vRule").hidden=v!=="rule";$("vPrac").hidden=v!=="prac";$("vSp").hidden=v!=="sp";$("tRule").classList.toggle("on",v==="rule");$("tPrac").classList.toggle("on",v==="prac");$("tSp").classList.toggle("on",v==="sp")};
+$("homeBtn").onclick=e=>{e.preventDefault();try{history.replaceState(null,"","#home")}catch(_){location.hash="home"}go();tab("rule");scrollTo(0,0)};
 $("tRule").onclick=()=>tab("rule");$("tPrac").onclick=()=>tab("prac");$("tSp").onclick=()=>tab("sp");
 
 /* ---------- ★ 2グループのとくべつ (みんなの日本語 第3版 1〜25課) ---------- */
 const SP=[["4","[起|お]きます","get up, wake up","[起|お]きて"],["6","[見|み]ます","see, look at, watch","[見|み]て"],["7","[借|か]ります","borrow","[借|か]りて"],["10","います","exist, be (people, animals)","いて"],["16","[降|お]ります","get off (a train, etc.)","[降|お]りて"],["16","[浴|あ]びます","take (a shower)","[浴|あ]びて"],["18","できます","be able to, can","できて"],["22","[着|き]ます","put on, wear (a shirt, etc.)","[着|き]て"],["25","[足|た]ります","be enough","[足|た]りて"]];
 const LOOK=[["[起|お]きます","2","get up","[置|お]きます","1","put"],["[着|き]ます","2","wear","[来|き]ます","3","come"],["[降|お]ります","2","get off","[降|ふ]ります","1","fall (rain)"],["います","2","exist, be","[要|い]ります","1","need"],["[借|か]ります","2","borrow","[切|き]ります","1","cut"]];
+const SPD=[["5","[帰|かえ]る","go home, return","[帰|かえ]って"],["7","[切|き]る","cut, slice","[切|き]って"],["14","[入|はい]る","enter","[入|はい]って"],["15","[知|し]る","get to know","[知|し]って"],["17","[要|い]る","need","[要|い]って"]];
+const LOOKD=[["[切|き]る","1","cut","[着|き]る","2","wear"],["[要|い]る","1","need","いる","2","exist, be"],["[降|ふ]る","1","fall (rain)","[降|お]りる","2","get off"],["[帰|かえ]る","1","go home","[変|か]える","2","change"]];
 function renderSp(){
+  if(DICT()){$("spbody").innerHTML=`<div class="spcard"><h3>${md("★ 〜iる・〜eる なのに 1グループ（う[動詞|どうし]）")}</h3><p>These verbs end in iru / eru, but they are u-verbs (group 1).</p>
+   <table><tr><th>[辞書形|じしょけい]</th><th>English</th><th>て形</th></tr>${SPD.map(([l,v,e,t])=>`<tr><td class="v" style="background:var(--g1s)">${md(v)}</td><td class="m">${e}</td><td>${md(t)}</td></tr>`).join("")}</table></div>
+   <div class="spcard"><h3>まちがえやすい！ Look-alikes</h3><p>Same sound, different group. Be careful!</p>
+   <table><tr><th colspan="3">1グループ ★</th><th colspan="3">2グループ</th></tr>${LOOKD.map(([a,ga,ea,b,gb,eb])=>`<tr><td class="v" style="background:var(--g1s)">${md(a)}</td><td class="l">${ga}</td><td class="m">${ea}</td><td class="v">${md(b)}</td><td class="l">${gb}</td><td class="m">${eb}</td></tr>`).join("")}</table></div>`;
+   $("spbody").querySelectorAll("th").forEach(t=>t.innerHTML=md(t.innerHTML));return}
   $("spbody").innerHTML=`<div class="spcard"><h3>★ iます なのに 2グループ</h3><p>These verbs end in iます, but they are group 2.　みんなの日本語 1〜25課</p>
    <table><tr><th>課<br>Lesson</th><th>ます形</th><th>English</th><th>て形</th></tr>${SP.map(([l,v,e,t])=>`<tr><td class="l">L${l}</td><td class="v">${md(v)}</td><td class="m">${e}</td><td>${md(t)}</td></tr>`).join("")}</table></div>
    <div class="spcard"><h3>まちがえやすい！ Look-alikes</h3><p>Same sound, different group. Be careful!</p>
@@ -459,7 +587,7 @@ function playSong(btn){
 /* ---------- rules render ---------- */
 const st=h=>`<span class="st">${h}</span>`;
 function renderRule(){
-  const r=P.rule;let h="";
+  const r=RULE();let h="";
   if(r.note)h+=`<div class="note">${md(r.note)}</div>`;
   if(r.info){const li=(j,e)=>`<li>${md(j)}<span>${e}</span></li>`;h+=`<div class="info">
    <div class="grp" style="--c:var(--g2);--cs:var(--g2s)"><h3>${md("[丁寧体|ていねいたい]")} <small>polite style</small></h3>
@@ -471,7 +599,7 @@ function renderRule(){
     <div class="ex"><span>${md("[食|た]べる　[先生|せんせい]（だ）")}</span></div>
     <p class="w">${md("[書|か]くとき")}<span>When writing</span></p><ul>${li("[日記|にっき]","diary")+li("[作文|さくぶん]","essays")+li("[新聞|しんぶん]","newspapers")}</ul>
     <div class="ex"><span>${md("[食|た]べる　[先生|せんせい]だ")}</span></div></div></div>`;}
-  if(r.cols)h+=`<div class="rules">${r.cols.map(c=>`<div class="grp" style="--c:${C[c.c]};--cs:${CS[c.c]}"><h3>${c.t}${c.s?` <small class="st">${md(c.s)}</small>`:""}</h3>${c.rows.map(x=>x.h?`<div><span class="lab st">${md(x.h)}</span></div>`:
+  if(r.cols)h+=`<div class="rules">${r.cols.map(c=>`<div class="grp" style="--c:${C[c.c]};--cs:${CS[c.c]}"><h3>${md(c.t)}${c.s?` <small class="st">${md(c.s)}</small>`:""}</h3>${c.rows.map(x=>x.h?`<div><span class="lab st">${md(x.h)}</span></div>`:
      `<div class="ex">${P.id==="groups"?st(md(x[0])):`<span>${md(x[0])}</span>`}${x[1]?`<span class="ar">⇒</span>${st(md(x[1])+(x[2]?` <span class="hint">${md(x[2])}</span>`:""))}`:x[2]?`<span class="hint st">${md(x[2])}</span>`:""}</div>`).join("")}</div>`).join("")}</div>`;
   if(r.tables)h+=r.tables.map(t=>`<div class="rtab">${t.h?`<h3>${md(t.h)}${t.en?`<small>${t.en}</small>`:""}</h3>`:""}<table><tr>${t.head.map(x=>`<th>${md(x)}</th>`).join("")}</tr>${t.rows.map(row=>`<tr>${row.map((x,i)=>`<td>${i?st(md(x)):md(x)}</td>`).join("")}</tr>`).join("")}</table></div>`).join("");
   if(r.kana)h+=kanaTable(r.kana);
@@ -491,7 +619,7 @@ let S=null,list=[];
 const R={"1":"1","2":"2","3":"3"};
 function load(){
   const v=$("set").value;
-  S=v==="all"?{...P.sets[0],items:P.sets.filter(s=>s.t===P.sets[0].t).flatMap(s=>s.items)}:P.sets[+v||0];
+  const SS=SETS();S=v==="all"?{...SS[0],items:SS.filter(s=>s.t===SS[0].t).flatMap(s=>s.items)}:SS[+v||0];
   list=S.items.slice();render();
 }
 function render(){
